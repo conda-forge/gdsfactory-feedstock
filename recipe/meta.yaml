@@ -1,5 +1,6 @@
 {% set name = "gdsfactory" %}
 {% set version = "9.43.0" %}
+{% set python_min = "3.11" %}
 
 package:
   name: {{ name|lower }}
@@ -9,53 +10,61 @@ source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/gdsfactory-{{ version }}.tar.gz
   sha256: 63c9e8af8167a0eb26501c58eb7bbddca8e754e22c3fa89133a945f50358465a
 
-
 build:
-  script: {{ PYTHON }} -m pip install . -vv
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   number: 0
   noarch: python
   entry_points:
-    - gf = gdsfactory.gf:gf
+    - gf = gdsfactory.cli:app
 
 requirements:
   host:
+    - python {{ python_min }}
     - pip
-    - python >=3.10
-    - flit
+    - flit-core >=3.2,<4
   run:
-    - typer
-    - flatdict
-    - gdstk
-    - loguru
-    - matplotlib-base
+    - python >={{ python_min }},<3.14
+    - attrs
+    - freetype-py
+    - ipykernel
+    - jinja2 <4
+    - kfactory >=2.5.0,<2.6.0
+    - loguru <1
+    - mapbox_earcut
+    - matplotlib-base <4
+    - natsort
+    - networkx
     - numpy
-    - omegaconf
-    - orjson
+    - orjson <4
     - pandas
-    - pydantic >=2.0
-    - pytest
-    - pytest-regressions
-    - python >=3.7
+    - pydantic >=2
+    - pydantic-extra-types <3
+    - pydantic-settings <3
+    - pygit2
+    - pyglet <3
+    - python-graphviz
     - pyyaml
     - qrcode
-    - rectpack
-    - scipy
-    - shapely
-    - toolz
-    - tqdm
+    - rectpack <1
+    - rich <16
+    - scipy <2
+    - scikit-image
+    - shapely <3
+    - toolz <2
+    - trimesh >=4.4.1
+    - typer <1
     - types-pyyaml
     - typing-extensions
-    - watchdog
-    - xmltodict
-    - rich
-    - jinja2
+    - watchdog <7
 
 test:
   imports:
     - gdsfactory
   commands:
     - pip check
+    - gf --help
   requires:
+    - python {{ python_min }}
     - pip
 
 about:
