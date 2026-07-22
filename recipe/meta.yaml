@@ -1,13 +1,13 @@
 {% set name = "gdsfactory" %}
-{% set version = "7.4.3" %}
+{% set version = "9.46.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.io/packages/source/{{ name[0] }}/{{ name }}/gdsfactory-{{ version }}.tar.gz
-  sha256: d5320b1dadc7a0e6bb5cfc9a56bd189b021f34328a41b8b529502267c9b15a31
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/gdsfactory-{{ version }}.tar.gz
+  sha256: b9969e9d436161b0875a7d7b04c72254bf897cf50a9c9fbcabbf8a6116c2d10e
 
 
 build:
